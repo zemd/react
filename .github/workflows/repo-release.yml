@@ -18,7 +18,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: zemd/js/.github/workflows/shared-release.yml@9256be47f23f4c404b36ec1454d568bbc886fe2a # v4
+    uses: zemd/js/.github/workflows/shared-release.yml@6d4aaf021c367ae4d65c3ac93dabfe9470235650 # v4
     # Node.js lts/*, main, release/main, the release PR title, npmjs.org, and
     # the `build` and `lint-publish` scripts are fixed shared conventions.
     permissions:
