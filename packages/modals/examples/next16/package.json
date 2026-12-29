@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@zemd/react-modals": "workspace:*",
-    "next": "16.4.5",
+    "next": "16.5.3",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

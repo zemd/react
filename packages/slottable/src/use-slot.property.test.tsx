@@ -17,8 +17,8 @@ const fuzzPropName = fc.stringMatching(/^[a-z][a-z0-9]{0,8}$/).map((name) => `fu
 const fuzzProps = fc.dictionary(fuzzPropName, fuzzValue, { maxKeys: 8 });
 
 describe("slottable fuzz properties", () => {
-  test("useSlot always applies the documented prop precedence", () => {
-    fc.assert(
+  test("useSlot always applies the documented prop precedence", async () => {
+    await fc.assert(
       fc.property(
         fuzzProps,
         fuzzProps,
@@ -85,7 +85,7 @@ describe("slottable fuzz properties", () => {
     );
   });
 
-  test("useSlot resolves arbitrary slot names without leaking adjacent slot props", () => {
+  test("useSlot resolves arbitrary slot names without leaking adjacent slot props", async () => {
     const slotEntries = fc.uniqueArray(
       fc.record({ name: fuzzPropName, configuredValue: fuzzValue }),
       {
@@ -95,7 +95,7 @@ describe("slottable fuzz properties", () => {
       },
     );
 
-    fc.assert(
+    await fc.assert(
       fc.property(slotEntries, fc.nat(), fuzzValue, (entries, index, componentValue) => {
         const selected = entries[index % entries.length]!;
         const renderedNames: string[] = [];
@@ -128,8 +128,8 @@ describe("slottable fuzz properties", () => {
     );
   });
 
-  test("Slot preserves resolution and prop precedence for defaults and overrides", () => {
-    fc.assert(
+  test("Slot preserves resolution and prop precedence for defaults and overrides", async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(),
         fuzzProps,

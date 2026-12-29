@@ -2,10 +2,8 @@ import { lazy, type LazyExoticComponent } from "react";
 import type { Entry, Store, UUID } from "./types";
 import { store as defaultStore } from "./store";
 
-// `keyof Record<string, never>` is `string`, which would hide the propless `open()`.
-type NoProps = Record<never, never>;
-
-export type ModalController<ArgProps extends object = NoProps> = [keyof ArgProps] extends [never]
+// `keyof object` is `never`, so controllers without props expose `open()`.
+export type ModalController<ArgProps extends object = object> = [keyof ArgProps] extends [never]
   ? { readonly open: () => UUID; readonly close: (id?: UUID) => void }
   : {
       readonly open: (props: ArgProps) => UUID;
@@ -21,7 +19,7 @@ type CreateModalOptions<ArgProps extends object> = (
   store?: Store;
 };
 
-export const createModal = <ArgProps extends object = NoProps>(
+export const createModal = <ArgProps extends object = object>(
   options: CreateModalOptions<ArgProps>,
 ): ModalController<ArgProps> => {
   const store = options.store ?? defaultStore;

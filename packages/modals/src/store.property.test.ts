@@ -57,11 +57,11 @@ const operationArbitrary: fc.Arbitrary<Operation> = fc.oneof(
 );
 
 describe("createStore fuzzing", () => {
-  test("matches a stack model across arbitrary operation sequences", () => {
+  test("matches a stack model across arbitrary operation sequences", async () => {
     const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
     try {
-      fc.assert(
+      await fc.assert(
         fc.property(
           fc.array(operationArbitrary, { minLength: 1, maxLength: 60 }),
           fc.nat({ max: 60 }),
@@ -210,7 +210,7 @@ describe("createStore fuzzing", () => {
     }
   });
 
-  test("enforces arbitrary valid stack capacities without partially appending", () => {
+  test("enforces arbitrary valid stack capacities without partially appending", async () => {
     const capacityCaseArbitrary = fc.integer({ min: 0, max: 50 }).chain((capacity) => {
       return fc.tuple(
         fc.constant(capacity),
@@ -218,7 +218,7 @@ describe("createStore fuzzing", () => {
       );
     });
 
-    fc.assert(
+    await fc.assert(
       fc.property(capacityCaseArbitrary, ([capacity, propsList]) => {
         const store = createStore({ maxStackSize: capacity });
         let notifications = 0;
